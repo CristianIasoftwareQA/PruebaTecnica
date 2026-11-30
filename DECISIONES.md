@@ -1,5 +1,5 @@
 ﻿# Registro de decisiones — QA-20261120-syh6
-Inicio: 16:28 · Fin de la Parte 1: <pendiente> · Fin: <pendiente>
+Inicio: 16:28 · Fin de la Parte 1: 16:36 · Fin: <pendiente>
 
 ## Supuestos
 | # | Supuesto | Por qué lo asumí | Qué cambiaría si es falso |
@@ -19,3 +19,4 @@ Inicio: 16:28 · Fin de la Parte 1: <pendiente> · Fin: <pendiente>
 ## Lo que dejé fuera y por qué
 
 ## Si tuviera más tiempo
+

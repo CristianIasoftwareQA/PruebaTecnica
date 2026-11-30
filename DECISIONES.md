@@ -1,5 +1,5 @@
 ﻿# Registro de decisiones — QA-20261120-syh6
-Inicio: 16:28 · Fin de la Parte 1: 16:36 · Fin: 17:36
+Inicio: 16:28 · Fin de la Parte 1: 16:36 · Fin: 17:34
 
 ## Supuestos
 | # | Supuesto | Por qué lo asumí | Qué cambiaría si es falso |
@@ -199,6 +199,7 @@ Inicio: 16:28 · Fin de la Parte 1: 16:36 · Fin: 17:36
 7. **Qué más verifiqué y por qué (D-18):** seguridad básica, concurrencia, persistencia y compatibilidad, con tiempo sobrante y fuera de los 8 casos obligatorios.
 8. **Qué dice el rendimiento:** P95 de 27,5 s frente a 0,8 s; una petición sola ya tarda 1,4 s; 20 en paralelo se atienden en fila.
 9. **Si me piden un cambio en vivo:** agregar una fila de datos es editar la tabla de Ejemplos de un `.feature`; un caso nuevo es un `.feature` y, si hace falta, un paso en `steps/`.
+
 
 
 

@@ -121,13 +121,13 @@ Inicio: 16:28 · Fin de la Parte 1: 16:36 · Fin: 17:30
 - **Consecuencias y trade-offs:** el valor por defecto sigue en el repositorio (S-06).
 - **Dónde se ve:** `models/usuarios.ts`, `playwright.config.ts`.
 
-### D-13 Reporte HTML de Playwright; sin Allure
+### D-13 Reporte: HTML de Playwright
 - **Tema:** stack
-- **Contexto:** habitualmente grafico con Allure; el enunciado no lo pide.
-- **Alternativas consideradas:** (a) Allure con `allure-playwright`: reporte más rico pero otra dependencia, un servidor de reportes y más pasos en el pipeline. (b) reporte HTML de Playwright: viene incluido.
-- **Decisión:** reporte HTML de Playwright. La suite principal corre en Chromium; otros navegadores se verifican aparte (D-18).
-- **Por qué:** el criterio de la prueba es cumplir lo pedido con lo mínimo explicable; con unos 30 segundos de ejecución el reporte incluido alcanza.
-- **Consecuencias y trade-offs:** sin tendencias históricas. Allure se puede añadir después como reporter sin tocar los pasos.
+- **Contexto:** hace falta un reporte legible de cada ejecución nocturna, sin sumar herramientas que el enunciado no pide.
+- **Alternativas consideradas:** (a) solo la salida de consola (`list`): no deja evidencia con trazas ni capturas. (b) reporte HTML de Playwright: viene incluido y guarda trazas y capturas de los fallos.
+- **Decisión:** reporte HTML de Playwright, junto con la salida de consola. La suite principal corre en Chromium; otros navegadores se verifican aparte (D-18).
+- **Por qué:** cumple lo pedido con lo mínimo explicable; la ejecución dura unos 20 segundos y el reporte incluido alcanza.
+- **Consecuencias y trade-offs:** sin tendencias históricas entre ejecuciones nocturnas.
 - **Dónde se ve:** `playwright.config.ts`.
 
 ### D-14 Una función por endpoint, sin duplicar la API en los pasos
@@ -178,11 +178,11 @@ Inicio: 16:28 · Fin de la Parte 1: 16:36 · Fin: 17:30
 - **Dispositivos reales y navegadores antiguos:** se usó emulación.
 - **Concurrencia a gran escala y caída del servicio en mitad de una escritura:** se probaron hasta 30 operaciones simultáneas y una detención ordenada.
 - **Medición de rendimiento comparativa (30 frente a 4.000 solicitudes):** no medí el estado inicial antes de cargar los datos, por lo que no sé cómo crece el tiempo con el volumen.
-- **Allure y Gherkin con tablas de datos externas:** se añadirían si el equipo lo pide.
+- **Gherkin con tablas de datos externas:** se añadirían si el equipo lo pide.
 ## Si tuviera más tiempo
 1. Automatizar cúmulo y el flujo de estados con exámenes (CP-11, CP-12), y pasar las verificaciones de seguridad a un job semanal del pipeline.
 2. Medir el rendimiento con 30, 1.000 y 4.000 solicitudes para saber cómo crece, y repetir tras la corrección.
-3. Agregar el reporter de Allure y etiquetas por riesgo en el pipeline.
+3. Agregar etiquetas por riesgo en el pipeline para ejecutar primero los casos de riesgo alto.
 4. Añadir `data-testid` a la pantalla junto con el equipo de desarrollo.
 5. Una prueba de contrato del formato de error (`{codigo, mensaje}`) para todos los endpoints.
 

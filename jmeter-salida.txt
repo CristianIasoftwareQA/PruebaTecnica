@@ -1,0 +1,17 @@
+WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release
+WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release
+WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release
+WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release
+Creating summariser <summary>
+Created the tree successfully using performance\bandeja.jmx
+Starting standalone test @ 2026 Nov 30 16:42:56 COT (1796074976332)
+Waiting for possible Shutdown/StopTestNow/HeapDump/ThreadDump message on port 4446
+summary +     15 in 00:00:04 =    4.2/s Avg:    15 Min:     5 Max:    83 Err:     0 (0.00%) Active: 15 Started: 15 Finished: 0
+summary +      9 in 00:00:30 =    0.3/s Avg: 13697 Min:     7 Max: 32626 Err:     0 (0.00%) Active: 17 Started: 20 Finished: 3
+summary =     24 in 00:00:34 =    0.7/s Avg:  5146 Min:     5 Max: 32626 Err:     0 (0.00%)
+summary +     16 in 00:00:27 =    0.6/s Avg: 44352 Min: 33792 Max: 55245 Err:     0 (0.00%) Active: 0 Started: 20 Finished: 20
+summary =     40 in 00:01:01 =    0.7/s Avg: 20828 Min:     5 Max: 55245 Err:     0 (0.00%)
+Tidying up ...    @ 2026 Nov 30 16:43:57 COT (1796075037047)
+File 'C:\PruebaTecnica\reto-qa\performance\resultados.jtl' does not contain the field names header, ensure the jmeter.save.saveservice.* properties are the same as when the CSV file was created or the file may be read incorrectly when generating report
+errorlevel=-1
+Presione una tecla para continuar . . . 

@@ -21,7 +21,7 @@ export default defineConfig({
       name: 'ui',
       features: 'features/ui/*.feature',
       steps: ['steps/fixtures.ts', 'steps/ui.steps.ts'],
-      use: { browserName: 'chromium' },
     }),
   ],
 });
+

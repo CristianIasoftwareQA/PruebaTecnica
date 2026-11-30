@@ -59,7 +59,7 @@ El ambiente es compartido, no se reinicia y no se puede borrar nada. La suite co
 - **Asegurado nuevo en cada prueba.** `documentoUnico()` (`models/fabrica.ts`) genera un documento de 10 dígitos al azar. Así el cúmulo, la bandeja filtrada por documento y los conteos nunca dependen de ejecuciones anteriores ni de los 30 datos semilla.
 - **Fechas relativas a hoy.** `models/fechas.ts` calcula la fecha de nacimiento según la fecha actual en Colombia (UTC-5). "Cumplió 17 años hace 6 meses" da la misma edad actuarial hoy y dentro de un año.
 - **Todo dato es sintético.** No hay personas reales.
-- **Qué queda en el ambiente.** Las pruebas de radicación crean solicitudes que no se pueden borrar (norma de conservación). Son pocas por ejecución (unas 8 en API y 2 en UI) y el asegurado único evita que se interfieran.
+- **Qué queda en el ambiente.** Las pruebas de radicación crean solicitudes que no se pueden borrar (norma de conservación). Son pocas por ejecución (unas 7 en API y 2 en UI) y el asegurado único evita que se interfieran.
 - Las pruebas de cotización y de requisito médico no escriben nada.
 
 **Sesión**
@@ -80,4 +80,5 @@ El reporte queda en `playwright-report/`. La suite completa tarda cerca de 30 se
 
 ## Rendimiento
 Ver `performance/README.md`.
+
 

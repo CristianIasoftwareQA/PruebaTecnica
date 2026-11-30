@@ -1,5 +1,5 @@
 ﻿# Registro de decisiones — QA-20261120-syh6
-Inicio: 16:28 · Fin de la Parte 1: 16:36 · Fin: 16:55
+Inicio: 16:28 · Fin de la Parte 1: 16:36 · Fin: 17:30
 
 ## Supuestos
 | # | Supuesto | Por qué lo asumí | Qué cambiaría si es falso |
@@ -121,11 +121,11 @@ Inicio: 16:28 · Fin de la Parte 1: 16:36 · Fin: 16:55
 - **Consecuencias y trade-offs:** el valor por defecto sigue en el repositorio (S-06).
 - **Dónde se ve:** `models/usuarios.ts`, `playwright.config.ts`.
 
-### D-13 Reporte HTML de Playwright; sin Allure ni otros navegadores
+### D-13 Reporte HTML de Playwright; sin Allure
 - **Tema:** stack
 - **Contexto:** habitualmente grafico con Allure; el enunciado no lo pide.
 - **Alternativas consideradas:** (a) Allure con `allure-playwright`: reporte más rico pero otra dependencia, un servidor de reportes y más pasos en el pipeline. (b) reporte HTML de Playwright: viene incluido.
-- **Decisión:** reporte HTML de Playwright, solo Chromium.
+- **Decisión:** reporte HTML de Playwright. La suite principal corre en Chromium; otros navegadores se verifican aparte (D-18).
 - **Por qué:** el criterio de la prueba es cumplir lo pedido con lo mínimo explicable; con unos 30 segundos de ejecución el reporte incluido alcanza.
 - **Consecuencias y trade-offs:** sin tendencias históricas. Allure se puede añadir después como reporter sin tocar los pasos.
 - **Dónde se ve:** `playwright.config.ts`.
@@ -143,34 +143,44 @@ Inicio: 16:28 · Fin de la Parte 1: 16:36 · Fin: 16:55
 - **Tema:** proceso
 - **Contexto:** hay 11 defectos de importancia muy distinta.
 - **Alternativas consideradas:** (a) todo "alto": no ayuda a decidir. (b) criterio por daño: control, dinero o información interna.
-- **Decisión:** Crítica solo para D-09 (se salta el control de suscripción). Alta para lo que produce pólizas mal aprobadas o tarifadas y para el rendimiento. Media para negocio rechazado y para fuga de información. Prioridad P1 para lo que impide liberar.
+- **Decisión:** Crítica solo para DEF-09 (se salta el control de suscripción). Alta para lo que produce pólizas mal aprobadas o tarifadas y para el rendimiento. Media para negocio rechazado y para fuga de información. Prioridad P1 para lo que impide liberar.
 - **Por qué:** permite el dictamen: cinco grupos de defectos P1 impiden salir.
-- **Consecuencias y trade-offs:** la severidad es mi criterio; negocio podría subir D-01 (se pierden ventas).
+- **Consecuencias y trade-offs:** la severidad es mi criterio; negocio podría subir DEF-01 (se pierden ventas).
 - **Dónde se ve:** `DEFECTOS.md`.
 
 ### D-16 Lo que decidí no hacer
 - **Tema:** otro
 - **Contexto:** el enunciado dice que no se espera modificar el sistema, pruebas de seguridad avanzadas ni más casos automatizados de los indicados.
-- **Decisión:** no modifiqué el sistema; no automaticé cúmulo ni el flujo de estados con exámenes; no hice pruebas de seguridad más allá de autenticación, permisos y mensajes de error; no probé otros navegadores ni concurrencia de escritura.
+- **Decisión:** no modifiqué el sistema; no automaticé en la suite principal el cúmulo ni el flujo de estados con exámenes; no hice pruebas de penetración (fuzzing masivo, fuerza bruta distribuida, análisis de dependencias, caducidad del token por tiempo); no probé dispositivos reales, navegadores antiguos ni concurrencia a gran escala. Seguridad básica, persistencia, compatibilidad y concurrencia de escritura se incluyeron después, por D-18.
 - **Por qué:** respeto el alcance y el tiempo. Lo que quedó fuera está en el plan y en la trazabilidad, con su razón.
 - **Dónde se ve:** `PLAN-PRUEBAS.md` sección 2; `TRAZABILIDAD.md`.
-
 ### D-17 Uso de asistente de IA
 - **Tema:** proceso
 - **Contexto:** el enunciado permite usar IA y evalúa que yo pueda explicar y defender todo.
 - **Decisión:** usé un asistente de IA para explorar la API, redactar código y documentos. Las decisiones de qué probar, qué automatizar y el dictamen las tomé tras revisar los resultados.
 - **Por qué:** acelera el trabajo repetitivo; la responsabilidad del resultado sigue siendo mía.
 - **Consecuencias y trade-offs:** debo poder recorrer sin ayuda cada parte (ver la sección "Recorrido para la sustentación").
-
+### D-18 Ampliar el alcance: seguridad básica, persistencia, concurrencia y compatibilidad
+- **Tema:** proceso
+- **Contexto:** la primera versión del plan dejaba fuera la seguridad avanzada, la persistencia tras reiniciar el contenedor, la compatibilidad entre navegadores y celulares y la concurrencia de escritura, porque el enunciado no las pide. Quedó tiempo disponible y el QA consideró que esas áreas dan garantías que el dictamen necesita: un sistema que decide a quién se asegura debe ser seguro, no perder datos y soportar usuarios simultáneos.
+- **Alternativas consideradas:** (a) mantenerlas fuera, como pedía el alcance mínimo: entrega más corta, pero un dictamen sin evidencia en seguridad. (b) pruebas de seguridad avanzadas (fuzzing, penetración): excede el nivel que puedo explicar y defender y el enunciado las excluye. (c) un nivel básico y explicable en las cuatro áreas, como verificaciones complementarias separadas de los 8 casos obligatorios.
+- **Decisión:** (c). La decisión la toma el QA, con el tiempo que quedaba de la prueba. Se agregaron CP-16 a CP-19: seguridad básica (20 verificaciones), concurrencia (4), persistencia (6) y compatibilidad en Firefox, WebKit, Android e iPhone (los mismos 4 escenarios de UI).
+- **Por qué:** cada una es barata de ejecutar y reproducir, y se entiende sin herramientas nuevas: scripts de Node con `fetch` y proyectos adicionales de Playwright. Dejan evidencia concreta: 4 defectos nuevos (DEF-12 a DEF-15) y áreas que se confirman sanas (persistencia, concurrencia, aislamiento, XSS).
+- **Consecuencias y trade-offs:**
+  - La suite principal no cambia: `npm test` sigue con los 4 casos de API y los 4 de UI en Chromium, y respeta el límite de no automatizar más casos de los indicados.
+  - Las complementarias se ejecutan aparte (`npm run test:complementarias`, `npm run test:compat`). No van al pipeline nocturno principal para no alargarlo, y `persistencia.js` detiene y vuelve a iniciar el contenedor (no lo borra), por lo que no conviene correrlo en un ambiente compartido en uso.
+  - Crean unas 60 solicitudes por ejecución, que no se pueden borrar.
+  - El nivel es básico: no es una prueba de penetración. La emulación de dispositivos no sustituye a un teléfono real.
+- **Dónde se ve:** `complementarias/`, `playwright.config.ts` (proyectos `ui-firefox`, `ui-webkit`, `ui-android`, `ui-iphone`), `PLAN-PRUEBAS.md` (CP-16 a CP-19), `DEFECTOS.md` (DEF-12 a DEF-15).
 ## Lo que dejé fuera y por qué
-- **Cúmulo y flujo de estados con exámenes automatizados:** quedaron fuera de los 4 casos de API por riesgo; se probaron a mano y pasan o están en `DEFECTOS.md`.
-- **Pruebas de seguridad avanzadas, otros navegadores, móviles, accesibilidad:** fuera del alcance del enunciado.
-- **Concurrencia de escritura sobre el mismo asegurado:** requiere una herramienta y un diseño propios.
+- **Cúmulo y flujo de estados con exámenes en la suite automatizada:** quedaron fuera de los 4 casos de API por riesgo; el cúmulo se verifica además bajo concurrencia (CON-01 a CON-03) y el flujo está en `PLAN-PRUEBAS.md` CP-12.
+- **Pruebas de penetración y caducidad del token por tiempo:** el nivel elegido es básico (D-18).
+- **Dispositivos reales y navegadores antiguos:** se usó emulación.
+- **Concurrencia a gran escala y caída del servicio en mitad de una escritura:** se probaron hasta 30 operaciones simultáneas y una detención ordenada.
 - **Medición de rendimiento comparativa (30 frente a 4.000 solicitudes):** no medí el estado inicial antes de cargar los datos, por lo que no sé cómo crece el tiempo con el volumen.
 - **Allure y Gherkin con tablas de datos externas:** se añadirían si el equipo lo pide.
-
 ## Si tuviera más tiempo
-1. Automatizar cúmulo y el flujo de estados con exámenes (CP-11, CP-12).
+1. Automatizar cúmulo y el flujo de estados con exámenes (CP-11, CP-12), y pasar las verificaciones de seguridad a un job semanal del pipeline.
 2. Medir el rendimiento con 30, 1.000 y 4.000 solicitudes para saber cómo crece, y repetir tras la corrección.
 3. Agregar el reporter de Allure y etiquetas por riesgo en el pipeline.
 4. Añadir `data-testid` a la pantalla junto con el equipo de desarrollo.
@@ -182,7 +192,10 @@ Inicio: 16:28 · Fin de la Parte 1: 16:36 · Fin: 16:55
 3. **Cómo está armado un caso:** el `.feature` dice qué se prueba; el `step` lo traduce; la `page` o el `SbpApi` hablan con el sistema; `models` genera los datos.
 4. **Por qué no se rompe de noche:** cada prueba crea su asegurado con documento nuevo, las fechas se calculan respecto a hoy, y cada una pide su propia sesión.
 5. **Por qué la suite sale roja:** siete pruebas detectan defectos reales, a propósito.
-6. **Qué defecto es el más grave y por qué:** D-09, el asesor puede aprobar sus propias solicitudes.
-7. **Qué dice el rendimiento:** P95 de 27,5 s frente a 0,8 s; una petición sola ya tarda 1,4 s; 20 en paralelo se atienden en fila.
-8. **Si me piden un cambio en vivo:** agregar una fila de datos es editar la tabla de Ejemplos de un `.feature`; un caso nuevo es un `.feature` y, si hace falta, un paso en `steps/`.
+6. **Qué defecto es el más grave y por qué:** DEF-09, el asesor puede aprobar sus propias solicitudes.
+7. **Qué más verifiqué y por qué (D-18):** seguridad básica, concurrencia, persistencia y compatibilidad, con tiempo sobrante y fuera de los 8 casos obligatorios.
+8. **Qué dice el rendimiento:** P95 de 27,5 s frente a 0,8 s; una petición sola ya tarda 1,4 s; 20 en paralelo se atienden en fila.
+9. **Si me piden un cambio en vivo:** agregar una fila de datos es editar la tabla de Ejemplos de un `.feature`; un caso nuevo es un `.feature` y, si hace falta, un paso en `steps/`.
+
+
 

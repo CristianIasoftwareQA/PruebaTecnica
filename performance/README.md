@@ -2,7 +2,7 @@
 
 **Requisito (especificación 7 y enunciado 6):** `GET /api/solicitudes` responde en menos de 800 ms en el percentil 95 con 20 suscriptores consultándola al mismo tiempo y con el volumen de operación (unas 4.000 solicitudes vigentes).
 
-**Resultado: NO CUMPLE.** P95 = **27.536 ms** (34 veces el límite). Defecto D-10 en `DEFECTOS.md`.
+**Resultado: NO CUMPLE.** P95 = **27.536 ms** (34 veces el límite). Defecto DEF-10 en `DEFECTOS.md`.
 
 ## Escenario (`bandeja.jmx`)
 | Elemento | Valor |
@@ -45,4 +45,5 @@ Parámetros opcionales de JMeter: `-Jhost`, `-Jpuerto`, `-Jhilos` (20), `-Jrampa
 - Una sola corrida de 120 s. Con una latencia tan por encima del límite no hace falta repetirla para concluir, pero sí para comparar tras una corrección.
 - Los datos de carga son sintéticos y homogéneos (valores y plazos rotados, un solo beneficiario). El ambiente de operación real puede tener solicitudes más pesadas.
 - No se midieron otros endpoints ni escrituras bajo carga.
+
 

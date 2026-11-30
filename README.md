@@ -10,7 +10,7 @@ Suite automatizada con **Playwright + Gherkin (playwright-bdd)** para la interfa
 ## Instalar
 ```
 npm install
-npx playwright install chromium
+npx playwright install chromium firefox webkit
 ```
 
 ## Ejecutar (un solo comando)
@@ -24,6 +24,8 @@ Genera los tests desde los `.feature` y ejecuta API y UI en paralelo. Tarda unos
 | `npm test` | Todo: 4 casos de API y 4 de UI |
 | `npm run test:api` | Solo API |
 | `npm run test:ui` | Solo UI |
+| `npm run test:compat` | Los mismos 4 escenarios de UI en Firefox, WebKit, Android (Pixel 5) e iPhone 13 |
+| `npm run test:complementarias` | Seguridad básica, concurrencia y persistencia (ver más abajo) |
 | `npm run report` | Abre el reporte HTML de la última ejecución |
 
 Variables opcionales: `BASE_URL` (por defecto `http://localhost:8080`) y `QA_CLAVE` (clave de los usuarios de prueba; por defecto la del enunciado).
@@ -33,21 +35,39 @@ La suite **falla a propósito en 7 pruebas**: cada una detecta un defecto real d
 
 | Prueba que falla | Defecto |
 |---|---|
-| Edad: 17 años 6 meses (actuarial 18) | D-01 |
-| Edad: 65 años 6 meses (actuarial 66) | D-02 |
-| Edad más plazo: 56 + 20 años | D-03 |
-| Requisito médico: fumador 38 años, 400 M | D-05 |
-| Beneficiarios 50 % y 40 % | D-06 |
-| Permisos: el asesor pasa su solicitud a EN_ESTUDIO | D-09 |
-| Permisos: el asesor anula su solicitud EN_ESTUDIO | D-09 |
+| Edad: 17 años 6 meses (actuarial 18) | DEF-01 |
+| Edad: 65 años 6 meses (actuarial 66) | DEF-02 |
+| Edad más plazo: 56 + 20 años | DEF-03 |
+| Requisito médico: fumador 38 años, 400 M | DEF-05 |
+| Beneficiarios 50 % y 40 % | DEF-06 |
+| Permisos: el asesor pasa su solicitud a EN_ESTUDIO | DEF-09 |
+| Permisos: el asesor anula su solicitud EN_ESTUDIO | DEF-09 |
+
+## Verificaciones complementarias
+Decisión D-18: además de los 8 casos obligatorios se verificaron cuatro áreas que el enunciado no pide. Son opcionales y se ejecutan aparte para no cargar el pipeline nocturno principal.
+
+| Qué | Comando | Resultado hoy |
+|---|---|---|
+| Seguridad básica de la API (20 verificaciones SEG) | `node complementarias/seguridad.js` y `seguridad-ui.js` | 15 pasan, 5 fallan (DEF-04, DEF-13, DEF-14, DEF-15) |
+| Concurrencia de escritura (4 verificaciones CON) | `node complementarias/concurrencia.js` | 4 pasan |
+| Persistencia tras reiniciar el contenedor (6 verificaciones PER) | `node complementarias/persistencia.js` | 6 pasan |
+| Compatibilidad: Firefox, Safari, Android, iPhone | `npm run test:compat` | 12 pasan; los 4 de Android fallan (DEF-12) |
+
+Notas:
+- `persistencia.js` ejecuta `docker stop sbp` y `docker start sbp` (no borra el contenedor). Tarda unos 30 segundos porque lee las 4.000 solicitudes antes y después.
+- Todas usan asegurados nuevos, igual que la suite principal. La seguridad, la concurrencia y la persistencia crean unas 60 solicitudes por ejecución.
+- `npm run test:complementarias` ejecuta las cuatro y resume; sale con error si alguna falla, a propósito.
+- El análisis es de nivel básico. No es una prueba de penetración (ver `PLAN-PRUEBAS.md`, "Qué queda fuera").
 
 ## Estructura
+
 ```
 features/api, features/ui   Escenarios en Gherkin (español). Es la documentación viva de cada caso.
 steps/                      Pasos que traducen cada frase a código. fixtures.ts crea lo que cada prueba necesita.
 pages/                      Page Objects de la interfaz (LoginPage, CotizadorPage, BandejaPage).
 api/                        Cliente de la API (SbpApi) y la interpretación del resultado esperado.
 models/                     Datos: usuarios, tipos de solicitud, fechas relativas y fábrica de datos sintéticos.
+complementarias/            Seguridad, concurrencia y persistencia (scripts de Node sin dependencias).
 performance/                Plan JMeter (.jmx) y resumen de resultados.
 ```
 
@@ -80,5 +100,7 @@ El reporte queda en `playwright-report/`. La suite completa tarda cerca de 30 se
 
 ## Rendimiento
 Ver `performance/README.md`.
+
+
 
 

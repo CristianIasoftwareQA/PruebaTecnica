@@ -123,10 +123,10 @@ Convenciones: "hoy" = 30/11/2026. Las fechas de nacimiento se expresan como edad
 ### CP-09 Beneficiarios: porcentajes que no suman 100
 - **Requisito:** ESPEC 4.5; caso de referencia (50 % y 40 %, devuelta al asesor)
 - **Técnica:** partición de equivalencia
-- **Datos:** A) 50 % y 40 %. B) 60 % y 60 %. C) 100 % con un beneficiario.
+- **Datos:** A) 50 % y 40 % (suma 90). B) 60 % y 60 % (suma 120). C) 100 % con un beneficiario.
 - **Pasos:** `POST /api/solicitudes`.
 - **Esperado:** A) y B) 422 `BENEFICIARIOS_INVALIDOS`. C) 201.
-- **Resultado:** C) pasa. A) **FALLA**: se radica con 201. Defecto D-06.
+- **Resultado:** B) y C) pasan. A) **FALLA**: se radica con 201. El sistema rechaza sumas mayores que 100 pero acepta menores. Defecto D-06.
 
 ### CP-10 Beneficiarios: cantidad, duplicados y asegurado
 - **Requisito:** ESPEC 4.5
@@ -190,4 +190,5 @@ Defectos detectados: ver `DEFECTOS.md`. Trazabilidad: ver `TRAZABILIDAD.md`.
 - S-02: el requisito de la regla 3 se evalúa antes que la 4 (ambas dan resultado distinto: COMPLETO frente a BASICO).
 - S-03: un dato con formato inválido (documento de beneficiario fuera de 5 a 10 dígitos) puede responder 400 o 422. Lo trato como observación, no como defecto.
 - S-04: el ambiente es compartido y no se reinicia. Las pruebas automatizadas crean sus propios asegurados con documento único.
+
 

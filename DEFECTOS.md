@@ -5,13 +5,13 @@ Referencia: `ESPECIFICACION-SISTEMA.md` (ESPEC). Los defectos se numeran DEF-xx;
 
 **Cómo leer los pasos.** "Token de X" es el campo `token` de `POST /api/sesion` con `{"usuario":"X","clave":"Vida2026*"}`. Todas las peticiones llevan `Authorization: Bearer <token>` y `Content-Type: application/json`. Las fechas de nacimiento de los ejemplos valen para el 30/11/2026; la suite las calcula sola respecto a hoy.
 
-**Escalas.** Severidad: Crítica (compromete control o dinero sin salida), Alta (pólizas mal tarifadas o mal aprobadas), Media (rechaza negocio válido o expone información), Baja (cosmético o de formato). Prioridad: P1 corregir antes de liberar, P2 corregir en la siguiente entrega, P3 cuando haya capacidad.
+**Escalas.** Severidad (qué tan grave es el daño): **Alta** compromete dinero o el control de la compañía, o incumple un requisito de la especificación; **Media** rechaza negocio válido o es un problema de seguridad básica o de pantalla; **Baja** es de formato o cosmético. Prioridad (qué tan pronto se corrige): P1 antes de liberar, P2 en la siguiente entrega, P3 cuando haya capacidad.
 
 ## Resumen
 
 | ID | Defecto | Severidad | Prioridad | Prueba automatizada |
 |---|---|---|---|---|
-| DEF-09 | El asesor puede cambiar estados reservados a suscripción, incluso aprobar | Crítica | P1 | Sí |
+| DEF-09 | El asesor puede cambiar estados reservados a suscripción, incluso aprobar | Alta | P1 | Sí |
 | DEF-05 | Fumador con más de 300 M no recibe requisito COMPLETO | Alta | P1 | Sí |
 | DEF-07 | Se aprueba sin exámenes cuando el requisito es BASICO o COMPLETO | Alta | P1 | No |
 | DEF-06 | Beneficiarios que suman menos de 100 se aceptan | Alta | P1 | Sí |
@@ -41,7 +41,7 @@ Referencia: `ESPECIFICACION-SISTEMA.md` (ESPEC). Los defectos se numeran DEF-xx;
 - **Obtenido:** `200` en los tres: la solicitud pasa a EN_ESTUDIO, luego a APROBADA, y la de EN_ESTUDIO queda ANULADA. El historial registra el cambio a nombre de `asesor.ana`.
 - **Impacto:** quien vende puede aprobar su propia solicitud y saltarse el estudio de suscripción.
 - **Evidencia:** `npx playwright test --project=api -g "Quién puede cambiar"` falla en los ejemplos 1 y 2 (`RADICADA → EN_ESTUDIO` y `EN_ESTUDIO → ANULADA` por asesor.ana). Respuesta del paso 2: `"estado":"EN_ESTUDIO"`, `"historial":[…{"estado":"EN_ESTUDIO","usuario":"asesor.ana"}]`.
-- **Severidad:** Crítica. **Prioridad:** P1.
+- **Severidad:** Alta. **Prioridad:** P1 (el más grave de todos: se salta el control de suscripción).
 
 ## DEF-05 Fumador con valor asegurado mayor que 300 M no recibe requisito COMPLETO
 - **Requisito:** ESPEC 4.4, regla 3. Es también el caso de referencia del enunciado (38 años, fumador, 400 M, aceptado con examen médico completo).
@@ -194,6 +194,7 @@ Referencia: `ESPECIFICACION-SISTEMA.md` (ESPEC). Los defectos se numeran DEF-xx;
 - Los tokens dejan de ser válidos al reiniciar el contenedor (las sesiones viven en memoria). La especificación no lo define; la suite pide un token nuevo en cada prueba, por lo que no le afecta.
 - El token no tiene vencimiento visible (es una cadena aleatoria de 32 caracteres) y no hay forma de cerrar sesión en la API. No se probó la caducidad por tiempo.
 - Un cuerpo de 5 MB al login se rechazó con 400 en la última corrida. En una corrida anterior la petición no recibió respuesta; conviene vigilar el límite de tamaño de los cuerpos.
+
 
 
 

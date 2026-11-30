@@ -1,5 +1,5 @@
 ﻿# Registro de decisiones — QA-20261120-syh6
-Inicio: 16:28 · Fin de la Parte 1: 16:36 · Fin: 17:30
+Inicio: 16:28 · Fin de la Parte 1: 16:36 · Fin: 17:36
 
 ## Supuestos
 | # | Supuesto | Por qué lo asumí | Qué cambiaría si es falso |
@@ -139,14 +139,14 @@ Inicio: 16:28 · Fin de la Parte 1: 16:36 · Fin: 17:30
 - **Consecuencias y trade-offs:** una capa más, pero pequeña (unas 40 líneas).
 - **Dónde se ve:** `api/SbpApi.ts`.
 
-### D-15 Severidad y prioridad definidas por el efecto en el negocio
+### D-15 Severidad en tres niveles y prioridad aparte
 - **Tema:** proceso
-- **Contexto:** hay 11 defectos de importancia muy distinta.
-- **Alternativas consideradas:** (a) todo "alto": no ayuda a decidir. (b) criterio por daño: control, dinero o información interna.
-- **Decisión:** Crítica solo para DEF-09 (se salta el control de suscripción). Alta para lo que produce pólizas mal aprobadas o tarifadas y para el rendimiento. Media para negocio rechazado y para fuga de información. Prioridad P1 para lo que impide liberar.
-- **Por qué:** permite el dictamen: cinco grupos de defectos P1 impiden salir.
-- **Consecuencias y trade-offs:** la severidad es mi criterio; negocio podría subir DEF-01 (se pierden ventas).
-- **Dónde se ve:** `DEFECTOS.md`.
+- **Contexto:** hay 15 defectos de importancia muy distinta y hay que decidir cuáles impiden liberar.
+- **Alternativas consideradas:** (a) cuatro niveles de severidad (con "Crítica"): destaca el peor defecto, pero la diferencia con "Alta" es una opinión difícil de defender. (b) tres niveles con un criterio de una línea cada uno. (c) una regla numérica de impacto × probabilidad por defecto: coherente con la matriz de riesgo, pero añade 15 cálculos que justificar.
+- **Decisión:** (b). Alta: compromete dinero o el control de la compañía, o incumple un requisito de la especificación. Media: rechaza negocio válido o es un problema de seguridad básica o de pantalla. Baja: formato o cosmético. La prioridad (P1, P2 o P3) se define aparte: P1 impide liberar.
+- **Por qué:** es una escala que se explica en una frase y se puede aplicar igual a un defecto nuevo en la sustentación. Separar severidad de prioridad permite destacar DEF-09 (el más grave) por su prioridad sin inventar un cuarto nivel.
+- **Consecuencias y trade-offs:** la severidad sigue siendo criterio del QA; negocio podría subir DEF-01 (se pierden ventas) o DEF-13 (claves sin límite de intentos). La prioridad P1 queda para seis defectos de severidad Alta (DEF-09, 05, 07, 06, 02 y 10); DEF-03 es Alta pero P2.
+- **Dónde se ve:** `DEFECTOS.md` (escalas y tabla resumen), `TRAZABILIDAD.md` (dictamen).
 
 ### D-16 Lo que decidí no hacer
 - **Tema:** otro
@@ -156,10 +156,13 @@ Inicio: 16:28 · Fin de la Parte 1: 16:36 · Fin: 17:30
 - **Dónde se ve:** `PLAN-PRUEBAS.md` sección 2; `TRAZABILIDAD.md`.
 ### D-17 Uso de asistente de IA
 - **Tema:** proceso
-- **Contexto:** el enunciado permite usar IA y evalúa que yo pueda explicar y defender todo.
-- **Decisión:** usé un asistente de IA para explorar la API, redactar código y documentos. Las decisiones de qué probar, qué automatizar y el dictamen las tomé tras revisar los resultados.
-- **Por qué:** acelera el trabajo repetitivo; la responsabilidad del resultado sigue siendo mía.
-- **Consecuencias y trade-offs:** debo poder recorrer sin ayuda cada parte (ver la sección "Recorrido para la sustentación").
+- **Contexto:** el enunciado permite usar IA y evalúa que yo pueda explicar y defender todo lo que entrego.
+- **Alternativas consideradas:** (a) no usar IA: más lento y sin ventaja clara. (b) delegarle también las decisiones: no podría defenderlas. (c) usarla como apoyo técnico y decidir yo.
+- **Decisión:** (c). Las decisiones son mías, basadas en la guía del enunciado y en el criterio de QA (qué probar, qué automatizar, severidad, dictamen y ampliación de alcance). La IA apoyó la escritura del código y la detección de localizadores.
+- **Por qué:** acelera lo repetitivo (código de pruebas y localizadores) y deja la responsabilidad del análisis en mí.
+- **Consecuencias y trade-offs:** debo poder recorrer sin ayuda cada parte (ver "Recorrido para la sustentación").
+- **Dónde se ve:** esta sección y el recorrido para la sustentación.
+
 ### D-18 Ampliar el alcance: seguridad básica, persistencia, concurrencia y compatibilidad
 - **Tema:** proceso
 - **Contexto:** la primera versión del plan dejaba fuera la seguridad avanzada, la persistencia tras reiniciar el contenedor, la compatibilidad entre navegadores y celulares y la concurrencia de escritura, porque el enunciado no las pide. Quedó tiempo disponible y el QA consideró que esas áreas dan garantías que el dictamen necesita: un sistema que decide a quién se asegura debe ser seguro, no perder datos y soportar usuarios simultáneos.
@@ -196,6 +199,8 @@ Inicio: 16:28 · Fin de la Parte 1: 16:36 · Fin: 17:30
 7. **Qué más verifiqué y por qué (D-18):** seguridad básica, concurrencia, persistencia y compatibilidad, con tiempo sobrante y fuera de los 8 casos obligatorios.
 8. **Qué dice el rendimiento:** P95 de 27,5 s frente a 0,8 s; una petición sola ya tarda 1,4 s; 20 en paralelo se atienden en fila.
 9. **Si me piden un cambio en vivo:** agregar una fila de datos es editar la tabla de Ejemplos de un `.feature`; un caso nuevo es un `.feature` y, si hace falta, un paso en `steps/`.
+
+
 
 
 

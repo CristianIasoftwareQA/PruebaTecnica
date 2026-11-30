@@ -83,7 +83,7 @@ Los 8 casos de diseño que fallan tienen defecto asociado. Los 7 fallos automati
 
 Hay cinco defectos que impiden la salida porque afectan el dinero o el control de la compañía:
 
-1. **DEF-09 (crítico):** el asesor puede aprobar sus propias solicitudes. La separación entre quien vende y quien suscribe no existe.
+1. **DEF-09 (el más grave):** el asesor puede aprobar sus propias solicitudes. La separación entre quien vende y quien suscribe no existe.
 2. **DEF-07 y DEF-05:** se aprueban pólizas sin los exámenes médicos exigidos. Un fumador de 38 años con 400 M queda con examen básico y, por DEF-07, puede aprobarse sin ninguno.
 3. **DEF-02 y DEF-03:** se asegura a mayores de 65 años de edad actuarial y con plazos que superan los 75. El error de edad es el riesgo que el enunciado señala como el más caro.
 4. **DEF-06:** se registran beneficiarios cuyos porcentajes suman menos de 100.
@@ -99,6 +99,7 @@ Lo que sí funciona, según la ejecución: cálculo de prima y tasas por tramo, 
 - Dejar la suite nocturna en verde como criterio de salida. Hoy está en rojo a propósito.
 
 **Confianza del dictamen.** Alta en los defectos de reglas (reproducidos por API, con respuesta literal). Media en la causa del rendimiento: el síntoma está medido, pero la causa es una hipótesis sin acceso al código.
+
 
 
 

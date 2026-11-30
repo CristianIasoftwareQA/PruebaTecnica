@@ -1,0 +1,31 @@
+﻿{
+    "name":  "reto-qa",
+    "version":  "1.0.0",
+    "description":  "Suite QA Condor Vida (Playwright + BDD)",
+    "main":  "index.js",
+    "scripts":  {
+                    "test":  "bddgen \u0026\u0026 playwright test",
+                    "test:api":  "bddgen \u0026\u0026 playwright test --project=api",
+                    "test:ui":  "bddgen \u0026\u0026 playwright test --project=ui",
+                    "report":  "playwright show-report"
+                },
+    "repository":  {
+                       "type":  "git",
+                       "url":  "git+https://github.com/CristianIasoftwareQA/PruebaTecnica.git"
+                   },
+    "keywords":  [
+
+                 ],
+    "author":  "",
+    "license":  "ISC",
+    "bugs":  {
+                 "url":  "https://github.com/CristianIasoftwareQA/PruebaTecnica/issues"
+             },
+    "homepage":  "https://github.com/CristianIasoftwareQA/PruebaTecnica#readme",
+    "devDependencies":  {
+                            "@playwright/test":  "^1.65.1",
+                            "@types/node":  "^26.6.11",
+                            "playwright-bdd":  "^9.2.1",
+                            "typescript":  "^7.0.2"
+                        }
+}

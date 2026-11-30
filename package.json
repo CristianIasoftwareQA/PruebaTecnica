@@ -4,9 +4,11 @@
     "description":  "Suite QA Condor Vida (Playwright + BDD)",
     "main":  "index.js",
     "scripts":  {
-                    "test":  "bddgen \u0026\u0026 playwright test",
+                    "test":  "bddgen \u0026\u0026 playwright test --project=api --project=ui",
                     "test:api":  "bddgen \u0026\u0026 playwright test --project=api",
                     "test:ui":  "bddgen \u0026\u0026 playwright test --project=ui",
+                    "test:compat":  "bddgen \u0026\u0026 playwright test --project=ui-firefox --project=ui-webkit --project=ui-android --project=ui-iphone",
+                    "test:complementarias":  "node complementarias/todas.js",
                     "report":  "playwright show-report"
                 },
     "repository":  {
